@@ -18,9 +18,15 @@ export const env = {
     apiKey: read('CLOUDINARY_API_KEY'),
     apiSecret: read('CLOUDINARY_API_SECRET'),
   },
+  // AI_PROVIDER picks the assistant backend: 'groq' or 'gemini'
+  aiProvider: read('AI_PROVIDER', process.env.GROQ_API_KEY ? 'groq' : 'gemini').toLowerCase(),
   gemini: {
     apiKey: read('GEMINI_API_KEY'),
     model: read('GEMINI_MODEL', 'gemini-2.5-flash'),
+  },
+  groq: {
+    apiKey: read('GROQ_API_KEY'),
+    model: read('GROQ_MODEL', 'openai/gpt-oss-120b'),
   },
   admin: {
     name: read('ADMIN_NAME', 'GreenBin Admin'),
