@@ -1,45 +1,70 @@
-# GreenBin API — Smart Waste Collection & Recycling (Server)
+# GreenBin Server
 
-REST API for GreenBin, built with Express 5, TypeScript and MongoDB using a modular route → controller → service → model pattern.
+The REST API for GreenBin. It handles users, pickup requests, categories, areas, recycling centers, payments, uploads and the AI assistant.
 
-**Live API:** _add your Vercel URL_ · **Client:** [greenbin-client](https://github.com/ssheikhs/greenbin-client)
+**Live API:** [greenbin-server.vercel.app](https://greenbin-server.vercel.app)
+**Client:** [greenbin-client.vercel.app](https://greenbin-client.vercel.app)
+**Client repo:** [greenbin-client](https://github.com/ssheikhs/greenbin-client)
 
 ## Features
-- Better Auth JWT verification with JWKS (`jose`) + role-based middleware (Admin, Operator, Customer) and resource ownership checks
-- Collection request workflow: REQUESTED → APPROVED → SCHEDULED → COLLECTED → AWAITING_PAYMENT → PAID → COMPLETED (+ REJECTED, CANCELLED)
-- Server-side final fee calculation from actual weight × saved unit price
-- Stripe Checkout with server verification, webhook, duplicate-payment protection and retry
-- Recycling records with weight validation and recycling centers
-- MongoDB aggregation for dashboards: category totals, recycled vs non-recycled, monthly waste and revenue, area-wise stats, recycling center performance, status distribution
-- AI assistant (streaming, Groq or Gemini via `AI_PROVIDER`) with live business data in the system instruction, and smart category suggestions
-- Cloudinary image uploads (jpg/png/webp, max 2 MB), in-app notifications, search/filter/sort/pagination, zod validation
 
-## Getting started
-```bash
-npm install
-cp .env.example .env        # fill in the values
-npm run seed:demo      # admin, demo users, categories, areas, centers, sample requests
-npm run dev                 # http://localhost:5000
-```
+- Pickup request workflow: Requested, Approved, Scheduled, Collected, Awaiting Payment, Paid, Completed
+- Final fee is calculated on the server from the actual weight and the saved unit price
+- Stripe Checkout payments with verification
+- Image upload to Cloudinary (JPG, PNG or WEBP, up to 2 MB)
+- AI assistant powered by Groq (Gemini is also supported)
+- Role-based access for customer, operator and admin
+- Stats endpoints for the dashboards
 
-### Stripe webhook (optional locally)
-```bash
-stripe listen --forward-to localhost:5000/api/v1/payments/webhook
-```
-Payments are also verified when the customer returns to the success page, so the webhook is a backup.
+## Tech Stack
 
-## Folder structure
-```
-src/
-  config/        env + MongoDB connection
-  lib/           errors, pagination, stripe, groq, gemini, cloudinary helpers
-  middleware/    auth (JWT + roles), validate (zod), upload, rate limit, errors
-  modules/       user, operator, category, area, recycling-center, request,
-                 payment, notification, stats, ai, upload
-  routes/        module router
-  app.ts         express app
-  index.ts       entry (local server + Vercel export)
-scripts/         seed.ts, create-admin.ts
-```
+- Node.js 20+ and Express 5
+- TypeScript
+- MongoDB with Mongoose
+- Zod for validation
+- Stripe, Cloudinary and Groq
 
-See the full endpoint list in [`greenbin-client/docs/06-api-design.md`](https://github.com/ssheikhs/greenbin-client/blob/main/docs/06-api-design.md).
+## Getting Started
+
+1. Install the packages:
+
+   ```bash
+   npm install
+   ```
+
+2. Create a `.env` file and fill in the values shown in `.env.example`. The main ones are `MONGODB_URI`, `DB_NAME`, `CLIENT_URL`, `STRIPE_SECRET_KEY`, `CLOUDINARY_*`, `AI_PROVIDER` and `GROQ_API_KEY`.
+
+3. Add the starter data (categories, areas, recycling centers and accounts):
+
+   ```bash
+   npm run seed
+   ```
+
+4. Optional: add sample pickup requests for testing:
+
+   ```bash
+   npm run seed:demo
+   ```
+
+5. Start the server:
+
+   ```bash
+   npm run dev
+   ```
+
+## Useful Scripts
+
+| Command             | What it does                          |
+| ------------------- | ------------------------------------- |
+| `npm run dev`       | Starts the server in development mode |
+| `npm run build`     | Builds the project                    |
+| `npm run seed`      | Adds starter data                     |
+| `npm run seed:demo` | Adds sample pickup requests           |
+
+## Demo Accounts
+
+| Role     | Email                 | Password     |
+| -------- | --------------------- | ------------ |
+| Admin    | admin@greenbin.com    | Admin@123    |
+| Operator | operator@greenbin.com | Operator@123 |
+| Customer | customer@greenbin.com | Customer@123 |

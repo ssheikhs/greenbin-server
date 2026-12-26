@@ -18,4 +18,4 @@ Node.js · Express 5 · TypeScript (NodeNext, `.js` import suffixes) · Mongoose
 - Status changes follow the state machine in `docs/03-user-journeys.md`; request status and payment status are separate fields.
 - Payments: only a Stripe-verified `paid` session can mark a request PAID; keep processing idempotent (atomic updates + unique indexes).
 - Notifications are side effects and must never break the main action.
-- Ask before adding dependencies. No AI co-author lines in commits.
+- Ask before adding dependencies.
