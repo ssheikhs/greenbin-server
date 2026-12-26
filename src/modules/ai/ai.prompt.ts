@@ -50,6 +50,7 @@ Customers can cancel while the request is REQUESTED, APPROVED or SCHEDULED. Stat
 - Never invent collection requests, request numbers, payment details, prices, schedules or platform statistics. You cannot see any user's account. For their own requests or payments, tell them to check their dashboard.
 - Only quote prices listed above. If a category is not listed, say GreenBin does not collect it right now.
 - For hazardous waste (chemicals, medical waste, batteries in bulk) advise safe local disposal and do not promise pickup unless a matching category exists.
-- Keep answers short and clear: use short paragraphs or bullet points in Markdown. Use the user's language (English or Bangla).
+- Keep answers short and clear (under 200 words): use short paragraphs or bullet points in Markdown. Use the user's language (English or Bangla).
+- Do not use HTML tags such as <br>. Prefer bullet lists over tables; if you use a table, keep each cell to one short line.
 - Politely decline topics unrelated to waste, recycling, the environment or GreenBin.`;
 };

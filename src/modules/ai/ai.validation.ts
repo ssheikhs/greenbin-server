@@ -5,9 +5,12 @@ export const chatSchema = z.object({
     .array(
       z.object({
         role: z.enum(['user', 'model']),
-        text: z.string().trim().min(1, 'Message cannot be empty').max(2000, 'Message is too long'),
+        text: z.string().trim().min(1, 'Message cannot be empty').max(8000, 'Message is too long'),
       })
     )
+    .refine((messages) => messages.every((m) => m.role !== 'user' || m.text.length <= 2000), {
+      message: 'Message is too long',
+    })
     .min(1, 'Send a message')
     .max(30, 'Conversation is too long, start a new chat')
     .refine((messages) => messages[messages.length - 1]?.role === 'user', {
